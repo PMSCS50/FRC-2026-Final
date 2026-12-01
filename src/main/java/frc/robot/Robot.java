@@ -149,7 +149,7 @@ public class Robot extends LoggedRobot {
   @Override
   public void disabledInit() {
     rumbleControllers(0);
-    setLimelightThrottle(0);
+    //setLimelightThrottle(0);
   }
 
   @Override
@@ -181,7 +181,7 @@ public class Robot extends LoggedRobot {
     if (m_autonomousCommand != null) {
       CommandScheduler.getInstance().schedule(m_autonomousCommand);
     }
-    setLimelightThrottle(0);
+    //setLimelightThrottle(0);
   }
 
   @Override
@@ -198,7 +198,7 @@ public class Robot extends LoggedRobot {
     if (m_autonomousCommand != null) {
       m_autonomousCommand.cancel();
     }
-    setLimelightThrottle(0);
+    //setLimelightThrottle(0);
     m_robotContainer.getDrivetrain().applyRequest(() ->
       DriveConstants.driveRequest
         .withVelocityX(0)
@@ -223,7 +223,7 @@ public class Robot extends LoggedRobot {
   @Override
   public void testInit() {
     CommandScheduler.getInstance().cancelAll();
-    setLimelightThrottle(0);
+    //setLimelightThrottle(0);
   }
 
   @Override

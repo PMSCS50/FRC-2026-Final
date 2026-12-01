@@ -157,7 +157,7 @@ public class RobotContainer {
         SmartDashboard.putData("Auto Mode", autoChooser);
 
         SmartDashboard.putData("Auto Recovery", GoingMerry.buildAutoRecoveryChooser("Autopilot Recovery"));
-
+        
         configureBindings();
     }
 
@@ -185,45 +185,45 @@ public class RobotContainer {
         );
 
         // *Triggers and Bumpers
-        driverController.leftTrigger().whileTrue(
-            Commands.parallel(
-                new RunCommand(() -> intake.runPID(1), intake),
-                new RunCommand(() -> shooter.spinKickersSpecified(-.6), shooter)
-            )
-        );
+        // driverController.leftTrigger().whileTrue(
+        //     Commands.parallel(
+        //         new RunCommand(() -> intake.runPID(1), intake),
+        //         new RunCommand(() -> shooter.spinKickersSpecified(-.6), shooter)
+        //     )
+        // );
         
-        driverController.leftTrigger().onFalse(
-            Commands.parallel(
-                new RunCommand(() -> intake.stop(), intake),
-                new RunCommand(() -> shooter.stopKicker(), shooter)
-        ));
+        // driverController.leftTrigger().onFalse(
+        //     Commands.parallel(
+        //         new RunCommand(() -> intake.stop(), intake),
+        //         new RunCommand(() -> shooter.stopKicker(), shooter)
+        // ));
 
-        driverController.leftBumper().onTrue(new InstantCommand(() -> this.setSpeed(speedLimiter - 0.15)));
-        driverController.rightBumper().onTrue(new InstantCommand(() -> this.setSpeed(speedLimiter + 0.15)));
+        // driverController.leftBumper().onTrue(new InstantCommand(() -> this.setSpeed(speedLimiter - 0.15)));
+        // driverController.rightBumper().onTrue(new InstantCommand(() -> this.setSpeed(speedLimiter + 0.15)));
 
         //joystick.rightTrigger().whileTrue(new RunCommand(() -> intake.spinIntakePID(-1), intake));
         //joystick.rightTrigger().onFalse(new RunCommand(() -> intake.stopIntake(), intake));
 
         // *Letters
-        driverController.a().whileTrue(new AlignToHub(drivetrain, vision));
+        // driverController.a().whileTrue(new AlignToHub(drivetrain, vision));
 
-        driverController.b().whileTrue(
-            Commands.defer(() ->
-                monkeyDLuffy.goToSelectedWaypoint()
-                .andThen(DriveToPointCommand.generateCommand(drivetrain, monkeyDLuffy.selectedWaypointPose(), Seconds.of(5.0)))
-            ,Set.of(drivetrain))
-        );
+        // driverController.b().whileTrue(
+        //     Commands.defer(() ->
+        //         monkeyDLuffy.goToSelectedWaypoint()
+        //         .andThen(DriveToPointCommand.generateCommand(drivetrain, monkeyDLuffy.selectedWaypointPose(), Seconds.of(5.0)))
+        //     ,Set.of(drivetrain))
+        // );
 
-        driverController.x().whileTrue(drivetrain.applyRequest(() -> xBrake));
+        // driverController.x().whileTrue(drivetrain.applyRequest(() -> xBrake));
         
-        driverController.y().whileTrue(new InstantCommand(() -> monkeyDLuffy.selectNextWaypoint()));
+        // driverController.y().whileTrue(new InstantCommand(() -> monkeyDLuffy.selectNextWaypoint()));
 
-        // *POV Controls
+        // // *POV Controls
 
-        //Testing subsystems in sim
-        driverController.x().whileTrue(new PivotToAngle(pivot, false));
-        driverController.a().whileTrue(new PivotToAngle(pivot, true));
-        driverController.y().whileTrue(Commands.runOnce(() -> shooter.rpsControl(4.0)));
+        // //Testing subsystems in sim
+        // driverController.x().whileTrue(new PivotToAngle(pivot, false));
+        // driverController.a().whileTrue(new PivotToAngle(pivot, true));
+        // driverController.y().whileTrue(Commands.runOnce(() -> shooter.rpsControl(4.0)));
 
 
         //driverController.povUp()
